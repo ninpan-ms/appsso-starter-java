@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Tasks template for modernization plan. Generate this file alongside plan.md to track individual migration tasks.",
+  "tasks": [
+    {
+      "type": "upgrade",
+      "id": "001-upgrade-java-21",
+      "description": "Upgrade the Java runtime from Java 17 to Java 21 LTS to comply with the enterprise target runtime defined in targets.md.",
+      "reason": "The Enterprise Modernization Policy (targets.md) mandates Java 21 LTS as the target runtime for all Java applications. The current project uses Java 17. Spring Boot 3.x is compatible with Java 21, so no framework upgrade is required.",
+      "requirements": "Upgrade sourceCompatibility (or toolchain) from Java 17 to Java 21. Ensure the project compiles and all existing tests pass on Java 21. Do not upgrade Spring Boot or Spring Framework versions as part of this task.",
+      "successCriteria": {
+        "passBuild": "true",
+        "passUnitTests": "true"
+      }
+    },
+    {
+      "type": "security",
+      "id": "002-security",
+      "description": "Scan all project dependencies for known CVEs and remediate any identified vulnerabilities.",
+      "reason": "Enterprise security policy requires all modernized applications to be free of known security vulnerabilities before deployment. Upgrading to Java 21 may also expose new or resolve existing CVEs in dependencies.",
+      "requirements": "Upgrade vulnerable dependencies to the minimum patched version. If a CVE fix requires a major version upgrade, document the affected dependency, the current version, the upgraded major version, and the breaking change risk. Verify that the project builds and all tests pass after remediation. Use DefaultAzureCredential for any Azure service connections introduced during remediation. No hardcoded keys or credentials in code.",
+      "environmentConfiguration": "Java 21 runtime established by task 001-upgrade-java-21. Build tool: Gradle.",
+      "dependencies": [
+        "001-upgrade-java-21"
+      ],
+      "successCriteria": {
+        "passBuild": "true",
+        "passUnitTests": "true"
+      }
+    }
+  ],
+  "metadata": {
+    "planName": "plan",
+    "projectName": "appsso-starter-java",
+    "language": "java",
+    "createdAt": "2026-06-09T03:58:09Z",
+    "version": "1.0"
+  }
+}
